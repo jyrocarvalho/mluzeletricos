@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quem Somos - Loja de Elétrica</title>
+
+    <style>
+        :root {
+            --madeira-escura: #3d1c10;
+            --madeira-clara: #5d2e1d;
+            --led-cor: #fff4d1; 
+            --led-brilho: rgba(255, 230, 150, 0.6);
+            --led-hover-forte: rgba(255, 215, 100, 0.9);
+            --energia-brilho: #ffffff;
+            --energia-sombra-branca: rgba(255, 255, 255, 0.8);
+        }
+
+        html { background-color: var(--madeira-escura); }
+
+        body { 
+            background-color: #fff;
+            margin: 0; 
+            font-family: sans-serif; 
+            overflow-x: hidden; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+            /* Zoom 80% conforme solicitado */
+            zoom: 0.8; 
+            -moz-transform: scale(0.8); 
+            -moz-transform-origin: top center;
+            width: 100%;
+        }
+
+        /* ================= EFEITO DE ONDA LATERAL CORRIGIDO ================= */
+        .energy-line {
+            position: fixed;
+            top: 60px;
+            bottom: 0;
+            width: 8px; 
+            z-index: 50;
+            background: rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .energy-line.left { left: 40px; }
+        .energy-line.right { right: 40px; }
+
+        .energy-line::after {
+            content: '';
+            position: absolute;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px; 
+            height: 180px;
+            background: linear-gradient(to bottom, transparent, var(--energia-brilho), var(--energia-brilho), transparent);
+            box-shadow: 0 0 12px var(--energia-sombra-branca);
+            animation: flowEnergy 3s infinite linear;
+        }
+
+        /* Acende ao passar o mouse na linha ou na Navbar */
+        .energy-line:hover,
+        .navbar:hover ~ .energy-line {
+            background: var(--led-hover-forte);
+            box-shadow: 0 0 20px var(--led-hover-forte);
+        }
+
+        @keyframes flowEnergy {
+            0% { top: -200px; opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* ================= NAVBAR LED CORRIGIDA COM PULSO ================= */
+        .navbar {
+            display: flex;
+            width: 100%;
+            justify-content: flex-start; 
+            align-items: flex-start; 
+            height: 60px; 
+            background: linear-gradient(to bottom, 
+                var(--madeira-escura) 0%, 
+                var(--madeira-clara) 45%, 
+                #000 48%, 
+                #000 52%, 
+                var(--madeira-clara) 55%, 
+                var(--madeira-escura) 100%);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+            padding-left: 20px; 
+            box-sizing: border-box;
+            z-index: 100;
+        }
+
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 49%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--led-cor);
+            box-shadow: 0 0 10px 1px var(--led-brilho);
+            z-index: 1;
+            transition: all 0.4s ease;
+        }
+
+        .navbar:hover::before {
+            box-shadow: 0 0 18px 2px var(--led-hover-forte);
+            height: 4px;
+        }
+
+        /* Efeito de brilho correndo na Navbar */
+        .navbar::after {
+            content: '';
+            position: absolute;
+            top: 49%;
+            left: -30%;
+            width: 30%;
+            height: 3px;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
+            box-shadow: 0 0 15px rgba(255,255,255,0.5);
+            z-index: 2;
+            animation: pulsoLed 4s linear infinite;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            padding: 10px 25px 0 25px; 
+            font-weight: bold;
+            font-size: 16px;
+            position: relative;
+            z-index: 3;
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px #fff, 0 0 20px var(--led-cor);
+            transform: translateY(-1px);
+        }
+
+        @keyframes pulsoLed {
+            0% { left: -30%; }
+            100% { left: 110%; }
+        }
+
+        /* ================= CONTEÚDO QUEM SOMOS ================= */
+        .about-container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 40px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 60;
+            border-top: 5px solid var(--madeira-clara);
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--madeira-escura);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            font-size: 32px;
+            animation: piscarTitulo 2s infinite alternate ease-in-out;
+        }
+
+        @keyframes piscarTitulo {
+            0% { text-shadow: 0 0 2px rgba(93, 46, 29, 0.2); }
+            100% { text-shadow: 0 0 8px rgba(93, 46, 29, 0.4); }
+        }
+
+        .about-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #444;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--madeira-escura), var(--madeira-clara));
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .specialty-item {
+            text-align: center;
+            padding: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 6px;
+            transition: 0.3s ease;
+        }
+
+        .specialty-item:hover {
+            background: var(--led-hover-forte);
+            color: var(--madeira-escura);
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px var(--led-brilho);
+            border-color: transparent;
+        }
+
+        .specialty-item h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+
+        footer {
+            background: #2b150c;
+            color: #ccc;
+            padding: 30px;
+            text-align: center;
+            font-size: 14px;
+            margin-top: auto;
+            position: relative;
+            z-index: 60;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="nav-link">Início</a>
+    <a href="produtos.html" class="nav-link">Produtos</a>
+    <a href="paginas.html" class="nav-link">Páginas</a>
+    <a href="quem-somos.html" class="nav-link">Quem somos</a>
+    <a href="contato.html" class="nav-link">Contato</a>
+</nav>
+
+<div class="energy-line left"></div>
+<div class="energy-line right"></div>
+
+<div class="about-container">
+    <h1 class="section-title">Nossa História</h1>
+    
+    <p class="about-text">
+        Com anos de experiência no mercado de materiais elétricos, nossa loja nasceu da paixão por oferecer soluções seguras e eficientes para cada cliente. Contamos com uma equipe de profissionais altamente qualificados, prontos para tirar suas dúvidas e indicar o produto ideal para a sua necessidade, seja ela uma pequena reforma residencial ou um grande projeto industrial.
+    </p>
+    
+    <p class="about-text">
+        Trabalhamos incansavelmente para unir <strong>qualidade premium</strong> e o <strong>melhor valor de mercado</strong>. Nossa missão é garantir que você tenha acesso às melhores ferramentas e materiais, com a confiança de quem entende de energia.
+    </p>
+
+    <div class="highlight-box">
+        <div class="specialty-item">
+            <h3>🔌 Cabos</h3>
+            <p>Especialistas em Cabos Elétricos e UTP de alta performance.</p>
+        </div>
+        <div class="specialty-item">
+            <h3>💡 Iluminação</h3>
+            <p>Soluções LED Residenciais, Empresariais e Industriais.</p>
+        </div>
+        <div class="specialty-item">
+            <h3>🛠️ Ferramentas</h3>
+            <p>Equipamentos elétricos de ponta para profissionais exigentes.</p>
+        </div>
+        <div class="specialty-item">
+            <h3>📦 Infra</h3>
+            <p>Linha completa de canaletas e acessórios para instalação.</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2024 Sua Loja de Elétrica - Qualidade que ilumina sua vida.
+</footer>
+
+</body>
+</html>

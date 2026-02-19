@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - M Luz Materiais Elétricos</title>
+
+    <style>
+        :root {
+            --madeira-escura: #3d1c10;
+            --madeira-clara: #5d2e1d;
+            --led-cor: #fff4d1; 
+            --led-brilho: rgba(255, 230, 150, 0.6);
+            --led-hover-forte: rgba(255, 215, 100, 0.9);
+            --energia-brilho: #ffffff;
+            --energia-sombra-branca: rgba(255, 255, 255, 0.8);
+        }
+
+        html { background-color: var(--madeira-escura); }
+
+        body { 
+            background-color: #fff;
+            margin: 0; 
+            font-family: sans-serif; 
+            overflow-x: hidden; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+            /* Zoom 80% conforme padrão do seu site */
+            zoom: 0.8; 
+            -moz-transform: scale(0.8); 
+            -moz-transform-origin: top center;
+            width: 100%;
+        }
+
+        /* ================= EFEITO DE ONDA LATERAL CORRIGIDO ================= */
+        .energy-line {
+            position: fixed;
+            top: 60px;
+            bottom: 0;
+            width: 8px; 
+            z-index: 50;
+            background: rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .energy-line.left { left: 40px; }
+        .energy-line.right { right: 40px; }
+
+        .energy-line::after {
+            content: '';
+            position: absolute;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px; 
+            height: 180px;
+            background: linear-gradient(to bottom, transparent, var(--energia-brilho), var(--energia-brilho), transparent);
+            box-shadow: 0 0 12px var(--energia-sombra-branca);
+            animation: flowEnergy 3s infinite linear;
+        }
+
+        .energy-line:hover,
+        .navbar:hover ~ .energy-line {
+            background: var(--led-hover-forte);
+            box-shadow: 0 0 20px var(--led-hover-forte);
+        }
+
+        @keyframes flowEnergy {
+            0% { top: -200px; opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* ================= NAVBAR LED COM PULSO ================= */
+        .navbar {
+            display: flex;
+            width: 100%;
+            height: 60px; 
+            background: linear-gradient(to bottom, var(--madeira-escura), var(--madeira-clara) 45%, #000 48%, #000 52%, var(--madeira-clara) 55%, var(--madeira-escura));
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+            padding-left: 20px; 
+            box-sizing: border-box;
+            z-index: 100;
+        }
+
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 49%; left: 0; right: 0; height: 3px;
+            background-color: var(--led-cor);
+            box-shadow: 0 0 10px 1px var(--led-brilho);
+            transition: all 0.4s ease;
+            z-index: 1;
+        }
+
+        /* Efeito de brilho correndo na Navbar */
+        .navbar::after {
+            content: '';
+            position: absolute;
+            top: 49%;
+            left: -30%;
+            width: 30%;
+            height: 3px;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
+            box-shadow: 0 0 15px rgba(255,255,255,0.5);
+            z-index: 2;
+            animation: pulsoLed 4s linear infinite;
+        }
+
+        @keyframes pulsoLed {
+            0% { left: -30%; }
+            100% { left: 110%; }
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            padding: 10px 25px 0 25px; 
+            font-weight: bold;
+            font-size: 16px;
+            position: relative;
+            z-index: 3;
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .nav-link:hover {
+            color: #fff;
+            text-shadow: 0 0 10px #fff, 0 0 20px var(--led-cor);
+        }
+
+        /* ================= CONTEÚDO CONTATO ================= */
+        .contact-container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 60px auto;
+            text-align: center;
+            z-index: 60;
+            flex-grow: 1;
+        }
+
+        .section-title {
+            font-size: 28px;
+            color: var(--madeira-clara);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            font-weight: bold;
+            animation: piscarTitulo 2s infinite alternate ease-in-out;
+        }
+
+        @keyframes piscarTitulo {
+            0% { opacity: 1; text-shadow: 0 0 5px var(--led-brilho); }
+            100% { opacity: 0.7; text-shadow: none; }
+        }
+
+        .contact-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            width: 320px;
+            transition: all 0.4s ease;
+            border-top: 4px solid var(--madeira-clara);
+        }
+
+        .card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border-top-color: var(--led-hover-forte);
+        }
+
+        .card h3 { color: var(--madeira-escura); margin-bottom: 15px; text-transform: uppercase; }
+        .card p { color: #555; line-height: 1.6; }
+
+        .contact-btn {
+            display: inline-block;
+            background: #25d366;
+            color: #fff;
+            padding: 14px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        .contact-btn.store { 
+            background: var(--madeira-clara); 
+            box-shadow: 0 4px 10px rgba(93, 46, 29, 0.3);
+        }
+
+        .contact-btn:hover { 
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        /* ================= MAPA COM EFEITO LED ================= */
+        .map-section-title {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .map-box {
+            border: 5px solid #fff;
+            box-shadow: 0 0 0 2px var(--madeira-clara), 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            height: 450px;
+            background: #eee;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .map-box:hover {
+            box-shadow: 0 0 20px var(--led-brilho);
+            border-color: var(--led-cor);
+        }
+
+        footer {
+            background: #2b150c;
+            color: #ccc;
+            padding: 30px;
+            text-align: center;
+            font-size: 14px;
+            width: 100%;
+            z-index: 60;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="nav-link">Início</a>
+    <a href="produtos.html" class="nav-link">Produtos</a>
+    <a href="paginas.html" class="nav-link">Páginas</a>
+    <a href="quem-somos.html" class="nav-link">Quem somos</a>
+    <a href="contato.html" class="nav-link">Contato</a>
+</nav>
+
+<div class="energy-line left"></div>
+<div class="energy-line right"></div>
+
+<div class="contact-container">
+    <h2 class="section-title">Fale Conosco</h2>
+
+    <div class="contact-cards">
+        <div class="card">
+            <h3>🏢 Loja Física</h3>
+            <p><strong>Telefone:</strong> (47) 3407-2569</p>
+            <p>R. Monsenhor Gercino, 1197<br>Itaum, Joinville - SC</p>
+            <p><em>Segunda a Sexta: 08h às 18h<br>Sábados: 08h às 12h</em></p>
+            <a href="tel:4734072569" class="contact-btn store">Ligar na Loja</a>
+        </div>
+
+        <div class="card">
+            <h3>📱 Atendimento Digital</h3>
+            <p>Precisa de um orçamento rápido ou fotos de produtos? Chame nosso time.</p>
+            <p><strong>WhatsApp:</strong> (47) 3407-2569</p>
+            <a href="https://api.whatsapp.com/send/?phone=554734072569&text=Olá! Gostaria de um atendimento." target="_blank" class="contact-btn">Chamar no WhatsApp</a>
+        </div>
+    </div>
+
+    <h2 class="section-title map-section-title">Como Chegar</h2>
+    <div class="map-box">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3578.147743152668!2d-48.8441!3d-26.33!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94deaf90!2sR.%20Monsenhor%20Gercino%2C%201197%20-%20Itaum%2C%20Joinville%20-%20SC!5e0!3m2!1spt-BR!2sbr!4v1700000000000" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</div>
+
+<footer>
+    © 2024 M Luz Materiais Elétricos - Joinville/SC | Conectando você à melhor energia.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossas Redes - Loja de Elétrica</title>
+
+    <style>
+        :root {
+            --madeira-escura: #3d1c10;
+            --madeira-clara: #5d2e1d;
+            --led-cor: #fff4d1; 
+            --led-brilho: rgba(255, 230, 150, 0.6);
+            --led-hover-forte: rgba(255, 215, 100, 0.9);
+            --energia-brilho: #ffffff;
+            --energia-sombra-branca: rgba(255, 255, 255, 0.8);
+        }
+
+        html { background-color: var(--madeira-escura); }
+
+        body { 
+            background-color: #fff;
+            margin: 0; 
+            font-family: sans-serif; 
+            overflow-x: hidden; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+            /* Zoom 80% conforme solicitado */
+            zoom: 0.8; 
+            -moz-transform: scale(0.8); 
+            -moz-transform-origin: top center;
+            width: 100%;
+        }
+
+        /* ================= EFEITO DE ONDA LATERAL CORRIGIDO ================= */
+        .energy-line {
+            position: fixed;
+            top: 60px;
+            bottom: 0;
+            width: 8px; 
+            z-index: 50;
+            background: rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .energy-line.left { left: 40px; }
+        .energy-line.right { right: 40px; }
+
+        .energy-line::after {
+            content: '';
+            position: absolute;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px; 
+            height: 180px;
+            background: linear-gradient(to bottom, transparent, var(--energia-brilho), var(--energia-brilho), transparent);
+            box-shadow: 0 0 12px var(--energia-sombra-branca);
+            animation: flowEnergy 3s infinite linear;
+        }
+
+        /* Acende ao passar o mouse na linha ou na Navbar */
+        .energy-line:hover,
+        .navbar:hover ~ .energy-line {
+            background: var(--led-hover-forte);
+            box-shadow: 0 0 20px var(--led-hover-forte);
+        }
+
+        @keyframes flowEnergy {
+            0% { top: -200px; opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* ================= NAVBAR LED CORRIGIDA ================= */
+        .navbar {
+            display: flex;
+            width: 100%;
+            justify-content: flex-start; 
+            align-items: flex-start; 
+            height: 60px; 
+            background: linear-gradient(to bottom, 
+                var(--madeira-escura) 0%, 
+                var(--madeira-clara) 45%, 
+                #000 48%, 
+                #000 52%, 
+                var(--madeira-clara) 55%, 
+                var(--madeira-escura) 100%);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+            padding-left: 20px; 
+            box-sizing: border-box;
+            z-index: 100;
+        }
+
+        /* Linha de LED base */
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 49%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--led-cor);
+            box-shadow: 0 0 10px 1px var(--led-brilho);
+            z-index: 1;
+            transition: all 0.4s ease;
+        }
+
+        .navbar:hover::before {
+            box-shadow: 0 0 18px 2px var(--led-hover-forte);
+            height: 4px;
+        }
+
+        /* Efeito de Pulso Led correndo na Navbar */
+        .navbar::after {
+            content: '';
+            position: absolute;
+            top: 49%;
+            left: -30%;
+            width: 30%;
+            height: 3px;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
+            box-shadow: 0 0 15px rgba(255,255,255,0.5);
+            z-index: 2;
+            animation: pulsoLed 4s linear infinite;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            padding: 10px 25px 0 25px; 
+            font-weight: bold;
+            font-size: 16px;
+            position: relative;
+            z-index: 3;
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px #fff, 0 0 20px var(--led-cor);
+            transform: translateY(-1px);
+        }
+
+        @keyframes pulsoLed {
+            0% { left: -30%; }
+            100% { left: 110%; }
+        }
+
+        /* ================= CONTEÚDO CENTRAL (PÁGINAS) ================= */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            flex-grow: 1;
+            z-index: 60;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px; 
+            font-size: 24px; 
+            color: var(--madeira-clara);
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 4px;
+            animation: piscarLed 2s infinite alternate ease-in-out;
+        }
+
+        @keyframes piscarLed {
+            0% { opacity: 1; text-shadow: 0 0 2px var(--led-cor), 0 0 8px var(--led-brilho); }
+            100% { opacity: 0.6; text-shadow: none; }
+        }
+
+        .link-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, var(--madeira-escura), var(--madeira-clara));
+            border: 2px solid transparent;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-button:hover {
+            transform: scale(1.05);
+            border-color: var(--led-cor);
+            box-shadow: 0 0 20px var(--led-hover-forte);
+            color: var(--led-cor);
+        }
+
+        /* Faísca de luz que passa pelo botão */
+        .link-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: white;
+            box-shadow: 0 0 15px white;
+            opacity: 0.3;
+            transition: 0.5s;
+        }
+
+        .link-button:hover::before {
+            left: 100%;
+        }
+
+        footer {
+            background: #2b150c;
+            color: #ccc;
+            padding: 30px;
+            text-align: center;
+            font-size: 14px;
+            width: 100%;
+            position: relative;
+            z-index: 60;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="nav-link">Início</a>
+    <a href="produtos.html" class="nav-link">Produtos</a>
+    <a href="paginas.html" class="nav-link">Páginas</a>
+    <a href="quem-somos.html" class="nav-link">Quem somos</a>
+    <a href="contato.html" class="nav-link">Contato</a>
+</nav>
+
+<div class="energy-line left"></div>
+<div class="energy-line right"></div>
+
+<div class="links-container">
+    <h2 class="section-title">Nossas Páginas</h2>
+
+    <a href="https://www.instagram.com/mluzmateriaiseletricos/" target="_blank" class="link-button">
+        Instagram
+    </a>
+
+    <a href="https://api.whatsapp.com/send/?phone=554734072569&text=Olá! Vim pelo site e gostaria de um orçamento." target="_blank" class="link-button">
+        Orçamento e Dúvidas (WhatsApp)
+    </a>
+
+    <a href="https://linktr.ee/universal-login#/register?utm_source=linktree&utm_medium=profile&utm_content=mluzmateriaiseletricos&utm_campaign=cyucta" target="_blank" class="link-button">
+        LinkTree Oficial
+    </a>
+
+    <a href="#" target="_blank" class="link-button">
+        YouTube (Em Breve)
+    </a>
+</div>
+
+<footer>
+    © 2024 Sua Loja de Elétrica - Conectando você à melhor energia.
+</footer>
+
+</body>
+</html>
